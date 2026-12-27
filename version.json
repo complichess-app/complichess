@@ -1,11 +1,11 @@
 {
-  "version": "4.2.0",
+  "version": "4.3.0",
   "notes": {
-    "he": "המחשב ברמות 9 ו־10 חזק יותר: באותו זמן מחשבה הוא רואה רחוק יותר. ב־40 משחקי מבחן מול הגרסה הקודמת הוא ניצח 26 והפסיד 10.",
-    "en": "The computer is stronger at levels 9 and 10: it sees further in the same thinking time. In 40 test games against the previous version it won 26 and lost 10.",
-    "ar": "الحاسوب أقوى في المستويين 9 و10: يرى أبعد في وقت التفكير نفسه. في 40 مباراة اختبار ضد الإصدار السابق فاز في 26 وخسر 10.",
-    "ru": "Компьютер стал сильнее на уровнях 9 и 10: за то же время он видит дальше. В 40 тестовых партиях против прошлой версии он выиграл 26 и проиграл 10.",
-    "es": "El ordenador es más fuerte en los niveles 9 y 10: ve más lejos en el mismo tiempo. En 40 partidas de prueba contra la versión anterior ganó 26 y perdió 10.",
-    "fr": "L’ordinateur est plus fort aux niveaux 9 et 10 : il voit plus loin dans le même temps de réflexion. Sur 40 parties d’essai contre la version précédente, il en a gagné 26 et perdu 10."
+    "he": "פתיחה שקטה: בשלושת המהלכים הראשונים של כל שחקן אי אפשר לתת שח, אז אין יותר מט על המהלך הראשון עם כלים קופצים. ביטלנו את איזון הסיכויים שהפך רגלים לקצינים: משחקים עם הצבא שבניתם.",
+    "en": "Quiet opening: nobody can give check in each player's first three moves, so no more mate on move one with long hoppers. The odds balancing that turned pawns into officers is gone: you play the army you built.",
+    "ar": "افتتاح هادئ: لا يمكن إعطاء كش في أول ثلاث نقلات لكل لاعب، فلا كش مات في النقلة الأولى بالقطع القافزة. أُلغيت موازنة الفرص التي كانت تحوّل البيادق إلى ضباط: تلعبون بالجيش الذي بنيتموه.",
+    "ru": "Тихий дебют: в первые три хода каждого игрока нельзя давать шах, так что мата первым ходом прыгающими фигурами больше нет. Выравнивание шансов, превращавшее пешки в офицеров, убрано: вы играете той армией, которую собрали.",
+    "es": "Apertura tranquila: nadie puede dar jaque en las tres primeras jugadas de cada jugador, así que se acabó el mate en la primera jugada con piezas saltadoras. Desaparece el equilibrio que convertía peones en oficiales: juegas con el ejército que armaste.",
+    "fr": "Ouverture calme : pas d’échec pendant les trois premiers coups de chaque joueur, donc plus de mat au premier coup avec les pièces sauteuses. L’équilibrage qui changeait des pions en officiers disparaît : vous jouez l’armée que vous avez construite."
   }
 }
