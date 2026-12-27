@@ -2564,6 +2564,7 @@ function makeSearcher(E) {
     const moves = genMoves(st, true);
     moves.sort((a, b) => orderScore(st, b, ctx, null, ply) - orderScore(st, a, ctx, null, ply));
     for (const m of moves) {
+      if (ctx.prune && !m.promo && stand + (m.type === 'ep' ? 100 : V(st.board[m.to].t)) + 220 < alpha) continue;
       const child = E.apply(st, m);
       if (kingAttacked(child, us)) continue;
       const sc = -qsearch(child, -beta, -alpha, ply + 1, ctx, qd + 1);
@@ -2579,6 +2580,9 @@ function makeSearcher(E) {
     while (h && n < (st.half || 0)) { if (h.key === k) return true; h = h.prev; n++; }
     return false;
   }
+
+  // the side to move still has a real piece (not only king and pawns): passing would not be a trap for it
+  function hasPiece(st, c) { const b = st.board; for (let i = 0; i < 64; i++) { const p = b[i]; if (p && p.c === c && p.t !== 'K' && p.t !== 'RO' && p.t !== 'ROE' && !isPw(p.t)) return true; } return false; }
 
   function search(st, depth, alpha, beta, ply, ctx) {
     if (ctx.stop) return 0;
@@ -2596,18 +2600,40 @@ function makeSearcher(E) {
       if (tt.flag === 1 && tt.score >= beta) return tt.score;
       if (tt.flag === 2 && tt.score <= alpha) return tt.score;
     }
+    // Strong levels only (ctx.prune). Null move: hand the opponent a free move with a shallower search;
+    // if we still stand at beta or above, this branch is already good enough and is cut.
+    const calm = ctx.prune && !inCheck && ply > 0 && beta < MATE - 500 && beta > -MATE + 500;
+    const ev = calm ? evaluate(st) : 0;
+    // near the leaves a position that is far above beta, or far below alpha, is not going to change sides with quiet moves
+    if (calm && depth <= 3 && ev - 140 * depth >= beta) return ev - 140 * depth;
+    const futile = calm && depth <= 2 && ev + 110 * depth + 90 <= alpha;
+    if (calm && depth >= 3 && !ctx.nulled && ev >= beta && hasPiece(st, us)) {
+      const pass = { board: st.board, turn: opp(us), captured: st.captured, events: st.events, ep: null, half: st.half, ply: (st.ply || 0) + 1, hist: { key: E.keyOf(st.board, opp(us), null), prev: st.hist } };
+      ctx.nulled = true;
+      const nsc = -search(pass, depth - (depth >= 6 ? 4 : 3), -beta, -beta + 1, ply + 1, ctx);
+      ctx.nulled = false;
+      if (ctx.stop) return 0;
+      if (nsc >= beta && nsc < MATE - 500) return beta;
+    }
     const moves = genMoves(st, false);
     const ttMove = tt ? tt.move : null;
     moves.sort((a, b) => orderScore(st, b, ctx, ttMove, ply) - orderScore(st, a, ctx, ttMove, ply));
     let best = -MATE - 1, bestMove = null, legalCount = 0; const a0 = alpha;
+    const kl = ctx.killers[ply];
     for (const m of moves) {
       const child = E.apply(st, m);
       if (kingAttacked(child, us)) continue;
       legalCount++;
       let sc;
+      const quiet = !m.promo && m.type !== 'cap' && m.type !== 'shoot' && m.type !== 'ep';
+      if (futile && quiet && legalCount > 1) continue;
       if (legalCount === 1) sc = -search(child, depth - 1, -beta, -alpha, ply + 1, ctx);
       else {
-        sc = -search(child, depth - 1, -alpha - 1, -alpha, ply + 1, ctx);
+        // late quiet moves get a shallower first look; one that surprises is searched again in full
+        let red = 0;
+        if (ctx.prune && depth >= 3 && legalCount > 3 && !inCheck && quiet && !(kl && (kl[0] === mkey(m) || kl[1] === mkey(m)))) red = depth >= 5 && legalCount > 10 ? 2 : 1;
+        sc = -search(child, depth - 1 - red, -alpha - 1, -alpha, ply + 1, ctx);
+        if (red && sc > alpha && !ctx.stop) sc = -search(child, depth - 1, -alpha - 1, -alpha, ply + 1, ctx);
         if (sc > alpha && sc < beta && !ctx.stop) sc = -search(child, depth - 1, -beta, -alpha, ply + 1, ctx);
       }
       if (ctx.stop) return 0;
@@ -2680,7 +2706,7 @@ function makeSearcher(E) {
 
   function think(st, opts) {
     const maxDepth = opts.depth || 64, deadline = Date.now() + (opts.ms || 1000);
-    const ctx = { nodes: 0, stop: false, deadline, tt: new Map(), killers: [], hist: {} };
+    const ctx = { nodes: 0, stop: false, deadline, tt: new Map(), killers: [], hist: {}, prune: opts.prune !== false, nulled: false };
     const us = st.turn;
     let roots = [];
     for (const m of genMoves(st, false)) { const child = E.apply(st, m); if (!kingAttacked(child, us)) roots.push({ m, child }); }
@@ -7036,7 +7062,7 @@ function settingsOverlay() {
    server first, so every launch gets the newest version. While the app is open it checks
    version.json; when a newer version is out it shows a bar and swaps in the update between games.
    To release: bump APP_VERSION here and "version" in version.json (tools/release.mjs does both). */
-const APP_VERSION = '4.1.0';
+const APP_VERSION = '4.2.0';
 const UPD = { latest: null, notes: '', ready: false, checking: false, msg: '', dismissed: '', reg: null, installEvt: null };
 function verNewer(a, b) { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) > (y[i] || 0)) return true; if ((x[i] || 0) < (y[i] || 0)) return false; } return false; }
 function inMatch() {

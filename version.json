@@ -1,11 +1,11 @@
 {
-  "version": "4.1.0",
+  "version": "4.2.0",
   "notes": {
-    "he": "הלוח מתעורר לחיים: השמיים של הארנה שלך מאחורי הצבא, הכלים זזים, שומר הארנה מחכה בצד השני של הלוח ויש לו מה להגיד, והצבעים של הארנה מאירים את כל המשחק.",
-    "en": "The board comes alive: your arena's sky stands behind your army, the pieces move, the arena guardian waits across the board with something to say, and the arena's colours light the whole game.",
-    "ar": "اللوح ينبض بالحياة: سماء ساحتك خلف جيشك، القطع تتحرك، حارس الساحة ينتظر في الجهة الأخرى ولديه ما يقوله، وألوان الساحة تضيء اللعبة كلها.",
-    "ru": "Доска оживает: небо вашей арены за армией, фигуры двигаются, страж арены ждёт на другой стороне доски и ему есть что сказать, а цвета арены освещают всю игру.",
-    "es": "El tablero cobra vida: el cielo de tu arena detrás de tu ejército, las piezas se mueven, el guardián de la arena espera al otro lado con algo que decir, y los colores de la arena iluminan todo el juego.",
-    "fr": "L'échiquier prend vie : le ciel de votre arène derrière votre armée, les pièces bougent, le gardien de l'arène attend de l'autre côté avec quelque chose à dire, et les couleurs de l'arène éclairent tout le jeu."
+    "he": "המחשב ברמות 9 ו־10 חזק יותר: באותו זמן מחשבה הוא רואה רחוק יותר. ב־40 משחקי מבחן מול הגרסה הקודמת הוא ניצח 26 והפסיד 10.",
+    "en": "The computer is stronger at levels 9 and 10: it sees further in the same thinking time. In 40 test games against the previous version it won 26 and lost 10.",
+    "ar": "الحاسوب أقوى في المستويين 9 و10: يرى أبعد في وقت التفكير نفسه. في 40 مباراة اختبار ضد الإصدار السابق فاز في 26 وخسر 10.",
+    "ru": "Компьютер стал сильнее на уровнях 9 и 10: за то же время он видит дальше. В 40 тестовых партиях против прошлой версии он выиграл 26 и проиграл 10.",
+    "es": "El ordenador es más fuerte en los niveles 9 y 10: ve más lejos en el mismo tiempo. En 40 partidas de prueba contra la versión anterior ganó 26 y perdió 10.",
+    "fr": "L’ordinateur est plus fort aux niveaux 9 et 10 : il voit plus loin dans le même temps de réflexion. Sur 40 parties d’essai contre la version précédente, il en a gagné 26 et perdu 10."
   }
 }
