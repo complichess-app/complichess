@@ -1,11 +1,11 @@
 {
-  "version": "4.3.0",
+  "version": "5.0.0",
   "notes": {
-    "he": "פתיחה שקטה: בשלושת המהלכים הראשונים של כל שחקן אי אפשר לתת שח, אז אין יותר מט על המהלך הראשון עם כלים קופצים. ביטלנו את איזון הסיכויים שהפך רגלים לקצינים: משחקים עם הצבא שבניתם.",
-    "en": "Quiet opening: nobody can give check in each player's first three moves, so no more mate on move one with long hoppers. The odds balancing that turned pawns into officers is gone: you play the army you built.",
-    "ar": "افتتاح هادئ: لا يمكن إعطاء كش في أول ثلاث نقلات لكل لاعب، فلا كش مات في النقلة الأولى بالقطع القافزة. أُلغيت موازنة الفرص التي كانت تحوّل البيادق إلى ضباط: تلعبون بالجيش الذي بنيتموه.",
-    "ru": "Тихий дебют: в первые три хода каждого игрока нельзя давать шах, так что мата первым ходом прыгающими фигурами больше нет. Выравнивание шансов, превращавшее пешки в офицеров, убрано: вы играете той армией, которую собрали.",
-    "es": "Apertura tranquila: nadie puede dar jaque en las tres primeras jugadas de cada jugador, así que se acabó el mate en la primera jugada con piezas saltadoras. Desaparece el equilibrio que convertía peones en oficiales: juegas con el ejército que armaste.",
-    "fr": "Ouverture calme : pas d’échec pendant les trois premiers coups de chaque joueur, donc plus de mat au premier coup avec les pièces sauteuses. L’équilibrage qui changeait des pions en officiers disparaît : vous jouez l’armée que vous avez construite."
+    "he": "משחק חדש: כל הכלים פתוחים לכולם, ובמקום ארנות יש דירוג. ארבעה חוקים חדשים במשחק רגיל: פסילה של כלי אחד מהצבא של היריב, מגן הכתר שסופג את השח הראשון, קפיצת המלך, ומהלך ראשון של רגלי. המחירים של הכלים חיים, יש קלאסי 20 לצד קלאסי 35, ונפתח שוק הכלים עם 100 טמפוינטס לכל שחקן. וגם מראה חדש וחם.",
+    "en": "A new game: every piece is open to everyone, and a rating replaces the arenas. Four new rules in a regular game: ban one piece from your opponent's army, a crown shield that takes the first check, the king's leap, and a first move by a pawn. Piece prices are live, Classic 20 joins Classic 35, and the piece market opens with 100 TempoPoints for every player. Plus a new, warm look.",
+    "ar": "لعبة جديدة: كل القطع متاحة للجميع، والتصنيف يحل محل الساحات. أربع قواعد جديدة في المباراة العادية: حظر قطعة واحدة من جيش الخصم، درع التاج الذي يمتص أول كش، قفزة الملك، ونقلة أولى ببيدق. أسعار القطع حية، وكلاسيكي 20 ينضم إلى كلاسيكي 35، وسوق القطع يفتح بـ 100 تيمبوينتس لكل لاعب. ومظهر جديد دافئ.",
+    "ru": "Новая игра: все фигуры открыты для всех, а вместо арен теперь рейтинг. Четыре новых правила в обычной партии: бан одной фигуры из армии соперника, щит короны, принимающий первый шах, прыжок короля и первый ход пешкой. Цены фигур живые, к Классике 35 добавилась Классика 20, и открылся рынок фигур со 100 TempoPoints для каждого игрока. И новый тёплый вид.",
+    "es": "Un juego nuevo: todas las piezas están abiertas para todos y una puntuación sustituye a las arenas. Cuatro reglas nuevas en la partida normal: vetar una pieza del ejército rival, un escudo de la corona que para el primer jaque, el salto del rey y una primera jugada de peón. Los precios de las piezas son en vivo, llega Clásico 20 junto a Clásico 35 y abre el mercado de piezas con 100 TempoPoints para cada jugador. Y un aspecto nuevo y cálido.",
+    "fr": "Un nouveau jeu : toutes les pièces sont ouvertes à tous, et un classement remplace les arènes. Quatre nouvelles règles en partie normale : bannir une pièce de l'armée adverse, un bouclier de la couronne qui prend le premier échec, le saut du roi et un premier coup de pion. Les prix des pièces sont en direct, Classique 20 rejoint Classique 35, et le marché des pièces ouvre avec 100 TempoPoints pour chaque joueur. Et un nouveau look chaleureux."
   }
 }
